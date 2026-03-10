@@ -70,11 +70,11 @@ export default function ProductsFooter() {
             <ul className="space-y-4 text-slate-300 text-sm">
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">location_on</span>
-                <span>الرياض، المملكة العربية السعودية</span>
+                <span>نابلس, فلسطين</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">call</span>
-                <span>+966 500 000 000</span>
+                <span>970-568645454+</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">mail</span>

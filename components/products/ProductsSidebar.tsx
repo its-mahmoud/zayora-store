@@ -68,9 +68,9 @@ export default function ProductsSidebar() {
           className="w-full accent-primary"
         />
         <div className="flex justify-between mt-2 text-xs text-olive-dark/60 dark:text-slate-400">
-          <span>0 ريال</span>
-          <span>{priceRange} ريال</span>
-          <span>500 ريال</span>
+          <span>0 شيكل</span>
+          <span>{priceRange} شيكل</span>
+          <span>500 شيكل</span>
         </div>
       </div>
 

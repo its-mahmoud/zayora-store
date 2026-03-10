@@ -37,7 +37,7 @@ export default function CartItem({ item }: CartItemProps) {
 
       <div className="flex-grow text-center md:text-right">
         <h3 className="text-xl font-bold text-slate-900 dark:text-white">{item.title}</h3>
-        <p className="text-primary font-semibold mt-1">{item.price} ريال</p>
+        <p className="text-primary font-semibold mt-1">{item.price} شيكل</p>
         
         <div className="mt-4 flex items-center justify-center md:justify-start gap-4">
           <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-background-light dark:bg-slate-800">
@@ -70,7 +70,7 @@ export default function CartItem({ item }: CartItemProps) {
       <div className="md:text-left min-w-[120px]">
         <p className="text-sm text-slate-400">المجموع</p>
         <p className="text-xl font-bold text-slate-900 dark:text-white">
-          {item.price * item.quantity} ريال
+          {item.price * item.quantity} شيكل
         </p>
       </div>
     </div>

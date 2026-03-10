@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCart } from "@/context/CartContext";
 
 export default function Header() {
-  const [cartCount] = useState(2);
   const pathname = usePathname();
+  const { getTotalItems } = useCart();
+  const cartCount = getTotalItems();
 
   const isActive = (path: string) => {
     return pathname === path;
@@ -26,13 +28,13 @@ export default function Header() {
             </h1>
           </div>
 
-          {/* Desktop Nav */}
+          {/* Desktop Nav - مع خط تحت النشط */}
           <nav className="hidden md:flex items-center gap-10">
             <Link 
               href="/" 
               className={`relative text-lg font-medium transition-colors ${
                 isActive('/') 
-                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  ? 'text-primary after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
                   : 'hover:text-primary'
               }`}
             >
@@ -42,7 +44,7 @@ export default function Header() {
               href="/products" 
               className={`relative text-lg font-medium transition-colors ${
                 isActive('/products') 
-                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  ? 'text-primary after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
                   : 'hover:text-primary'
               }`}
             >
@@ -52,7 +54,7 @@ export default function Header() {
               href="/about" 
               className={`relative text-lg font-medium transition-colors ${
                 isActive('/about') 
-                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  ? 'text-primary after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
                   : 'hover:text-primary'
               }`}
             >
@@ -62,7 +64,7 @@ export default function Header() {
               href="/contact" 
               className={`relative text-lg font-medium transition-colors ${
                 isActive('/contact') 
-                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  ? 'text-primary after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
                   : 'hover:text-primary'
               }`}
             >
@@ -70,7 +72,7 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Icons */}
+          {/* Icons - كما هي */}
           <div className="flex items-center gap-4">
             <div className="relative hidden sm:block">
               <input
@@ -83,14 +85,16 @@ export default function Header() {
               </span>
             </div>
 
-            <button className="p-2 hover:bg-olive-100 dark:hover:bg-olive-900 rounded-full transition-colors relative">
-              <span className="material-symbols-outlined">shopping_bag</span>
-              {cartCount > 0 && (
-                <span className="absolute top-1 right-1 bg-primary text-[10px] text-white font-bold w-4 h-4 flex items-center justify-center rounded-full">
-                  {cartCount}
-                </span>
-              )}
-            </button>
+            <Link href="/cart">
+              <button className="p-2 hover:bg-olive-100 dark:hover:bg-olive-900 rounded-full transition-colors relative">
+                <span className="material-symbols-outlined">shopping_bag</span>
+                {cartCount > 0 && (
+                  <span className="absolute top-1 right-1 bg-primary text-[10px] text-white font-bold w-4 h-4 flex items-center justify-center rounded-full">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+            </Link>
 
             <button className="p-2 hover:bg-olive-100 dark:hover:bg-olive-900 rounded-full transition-colors">
               <span className="material-symbols-outlined">person</span>

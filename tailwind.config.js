@@ -15,6 +15,8 @@ module.exports = {
          "brand-olive": "#4B5320",
   "brand-cream": "#FDFBF7",
   "brand-gold": "#C5A059",
+   "olive-deep": "#2d3a1f",     // أضف هذا
+  "earthy-cream": "#fdfcf7", 
         "olive": {
           "50": "#f4f7f0",
           "100": "#e6eedd",

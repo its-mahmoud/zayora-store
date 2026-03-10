@@ -26,7 +26,7 @@ export default function CartSummary() {
       <div className="space-y-4 mb-8">
         <div className="flex justify-between items-center">
           <span className="text-slate-500 dark:text-slate-400">المجموع الفرعي</span>
-          <span className="font-bold">{subtotal} ريال</span>
+          <span className="font-bold">{subtotal} شيكل</span>
         </div>
         
         <div className="flex justify-between items-center">
@@ -36,7 +36,7 @@ export default function CartSummary() {
         
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
           <span className="text-xl font-bold">الإجمالي</span>
-          <span className="text-2xl font-black text-primary">{subtotal} ريال</span>
+          <span className="text-2xl font-black text-primary">{subtotal} شيكل</span>
         </div>
       </div>
 

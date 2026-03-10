@@ -6,7 +6,6 @@ import ProductTabs from "@/components/products/ProductTabs";
 import ProductReviews from "@/components/products/ProductReviews";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-
 import { getProductById } from "@/data/products";
 
 interface ProductPageProps {
@@ -16,12 +15,10 @@ interface ProductPageProps {
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  // انتظر params لأنها Promise
   const { id } = await params;
   const productId = parseInt(id);
   const product = getProductById(productId);
 
-  // إذا لم يوجد المنتج، ارجع صفحة 404
   if (!product) {
     notFound();
   }
@@ -38,6 +35,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             productName={product.title}
           />
           <ProductInfo
+            id={product.id} // تمرير id هنا
             title={product.title}
             price={product.price}
             description={product.longDescription || product.description}
@@ -54,7 +52,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   );
 }
 
-// إنشاء مسارات ثابتة للمنتجات (للبناء الثابت)
 export async function generateStaticParams() {
   const { products } = await import("@/data/products");
   

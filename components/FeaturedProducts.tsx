@@ -76,9 +76,9 @@ export default function FeaturedProducts() {
               </h3>
               
               <div className="flex items-center gap-3">
-                <span className="text-xl font-black text-primary">{product.price} ريال</span>
+                <span className="text-xl font-black text-primary">{product.price} شيكل</span>
                 {product.oldPrice && (
-                  <span className="text-sm text-olive-400 line-through">{product.oldPrice} ريال</span>
+                  <span className="text-sm text-olive-400 line-through">{product.oldPrice} شيكل</span>
                 )}
               </div>
             </div>

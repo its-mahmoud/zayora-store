@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useCart } from "@/context/CartContext";
+import { products } from "@/data/products";
 
 interface ProductInfoProps {
+  id: number; // أضفنا id
   title: string;
   price: number;
   description: string;
@@ -12,6 +15,7 @@ interface ProductInfoProps {
 }
 
 export default function ProductInfo({
+  id, // استقبل id
   title,
   price,
   description,
@@ -21,6 +25,7 @@ export default function ProductInfo({
 }: ProductInfoProps) {
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
+  const { addToCart, isInCart } = useCart();
 
   const benefits = [
     { icon: "eco", text: "مكونات طبيعية 100%" },
@@ -37,6 +42,18 @@ export default function ProductInfo({
     }
   };
 
+  const handleAddToCart = () => {
+    // ابحث عن المنتج الكامل من مصدر البيانات
+    const fullProduct = products.find(p => p.id === id);
+    
+    if (fullProduct) {
+      addToCart(fullProduct, quantity);
+      console.log(`✅ تمت إضافة ${fullProduct.title} (الكمية: ${quantity}) إلى السلة`);
+    } else {
+      console.error("❌ المنتج غير موجود");
+    }
+  };
+
   return (
     <div className="order-2 lg:order-1 flex flex-col justify-center">
       {isBestSeller && (
@@ -49,7 +66,7 @@ export default function ProductInfo({
       <h2 className="text-4xl font-bold text-brand-olive leading-tight mb-4">{title}</h2>
 
       <div className="flex items-center gap-4 mb-6">
-        <span className="text-3xl font-bold text-slate-900">{price} ريال</span>
+        <span className="text-3xl font-bold text-slate-900">{price} شيكل</span>
         <div className="flex items-center gap-1 text-brand-gold">
           {[...Array(5)].map((_, i) => (
             <span key={i} className="material-symbols-outlined text-sm">
@@ -99,9 +116,16 @@ export default function ProductInfo({
           </button>
         </div>
 
-        <button className="flex-1 rounded-lg bg-brand-olive py-4 text-center font-bold text-white shadow-lg hover:bg-brand-olive/90 transition-all flex items-center justify-center gap-2">
+        <button
+          onClick={handleAddToCart}
+          className={`flex-1 rounded-lg py-4 text-center font-bold text-white shadow-lg transition-all flex items-center justify-center gap-2 ${
+            isInCart(id)
+              ? 'bg-primary cursor-default'
+              : 'bg-brand-olive hover:bg-brand-olive/90'
+          }`}
+        >
           <span className="material-symbols-outlined">shopping_cart</span>
-          أضف إلى السلة
+          {isInCart(id) ? '✓ تمت الإضافة إلى السلة' : 'أضف إلى السلة'}
         </button>
 
         <button
@@ -119,6 +143,14 @@ export default function ProductInfo({
           </span>
         </button>
       </div>
+
+      {/* رسالة تأكيد صغيرة (اختياري) */}
+      {isInCart(id) && (
+        <div className="mt-4 text-sm text-primary flex items-center gap-2">
+          <span className="material-symbols-outlined text-lg">check_circle</span>
+          هذا المنتج موجود في سلة التسوق الخاصة بك
+        </div>
+      )}
     </div>
   );
 }
