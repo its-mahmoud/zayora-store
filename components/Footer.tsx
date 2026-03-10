@@ -106,7 +106,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">call</span>
-                <span>970-568645454+</span>
+                <span>970568645454+</span>
               </li>
             </ul>
           </div>

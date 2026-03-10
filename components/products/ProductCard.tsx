@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 interface ProductCardProps {
@@ -15,6 +16,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({
+  id,
   category,
   title,
   description,
@@ -27,7 +29,7 @@ export default function ProductCard({
 
   return (
     <div className="bg-white dark:bg-background-dark border border-olive-dark/5 dark:border-white/5 rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <Link href={`/products/${id}`} className="relative aspect-[4/5] overflow-hidden block">
         <Image
           src={image}
           alt={alt}
@@ -37,7 +39,10 @@ export default function ProductCard({
         
         <div className="absolute top-3 left-3 z-20">
           <button
-            onClick={() => setIsFavorite(!isFavorite)}
+            onClick={(e) => {
+              e.preventDefault(); // منع الانتقال عند الضغط على زر المفضلة
+              setIsFavorite(!isFavorite);
+            }}
             className={`size-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm hover:bg-rose-50 transition-colors ${
               isFavorite ? 'text-rose-500' : 'text-slate-400'
             }`}
@@ -55,19 +60,23 @@ export default function ProductCard({
         )}
 
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-          <button className="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform">
+          <span className="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform">
             سريع
-          </button>
+          </span>
         </div>
-      </div>
+      </Link>
 
       <div className="p-4 flex flex-col flex-1">
-        <p className="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">
-          {category}
-        </p>
-        <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">
-          {title}
-        </h3>
+        <Link href={`/products/${id}`}>
+          <p className="text-[10px] text-primary font-bold uppercase tracking-widest mb-1 hover:text-primary/80 transition-colors">
+            {category}
+          </p>
+        </Link>
+        <Link href={`/products/${id}`}>
+          <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors hover:text-primary">
+            {title}
+          </h3>
+        </Link>
         <p className="text-xs text-olive-dark/60 dark:text-slate-400 mb-4 line-clamp-2">
           {description}
         </p>
@@ -76,7 +85,14 @@ export default function ProductCard({
           <span className="text-xl font-bold text-olive-dark dark:text-white">
             {price} <small className="text-sm font-normal">ريال</small>
           </span>
-          <button className="flex items-center gap-2 bg-olive-dark dark:bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">
+          <button 
+            onClick={(e) => {
+              e.preventDefault();
+              // هنا منطق إضافة إلى السلة
+              console.log(`تمت إضافة المنتج ${id} إلى السلة`);
+            }}
+            className="flex items-center gap-2 bg-olive-dark dark:bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity"
+          >
             <span className="material-symbols-outlined text-[18px]">shopping_cart</span>
             أضف للسلة
           </button>

@@ -12,6 +12,9 @@ module.exports = {
         "primary": "#73d411",
         "background-light": "#f7f8f6",
         "background-dark": "#192210",
+         "brand-olive": "#4B5320",
+  "brand-cream": "#FDFBF7",
+  "brand-gold": "#C5A059",
         "olive": {
           "50": "#f4f7f0",
           "100": "#e6eedd",
