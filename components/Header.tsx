@@ -2,9 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
-  const [cartCount] = useState(2); // This would come from your cart state
+  const [cartCount] = useState(2);
+  const pathname = usePathname();
+
+  const isActive = (path: string) => {
+    return pathname === path;
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-olive-100 dark:border-olive-900">
@@ -22,16 +28,44 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-10">
-            <Link href="/" className="text-lg font-medium hover:text-primary transition-colors">
+            <Link 
+              href="/" 
+              className={`relative text-lg font-medium transition-colors ${
+                isActive('/') 
+                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  : 'hover:text-primary'
+              }`}
+            >
               الرئيسية
             </Link>
-            <Link href="/products" className="text-lg font-medium hover:text-primary transition-colors">
+            <Link 
+              href="/products" 
+              className={`relative text-lg font-medium transition-colors ${
+                isActive('/products') 
+                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  : 'hover:text-primary'
+              }`}
+            >
               المنتجات
             </Link>
-            <Link href="/about" className="text-lg font-medium hover:text-primary transition-colors">
+            <Link 
+              href="/about" 
+              className={`relative text-lg font-medium transition-colors ${
+                isActive('/about') 
+                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  : 'hover:text-primary'
+              }`}
+            >
               قصتنا
             </Link>
-            <Link href="/contact" className="text-lg font-medium hover:text-primary transition-colors">
+            <Link 
+              href="/contact" 
+              className={`relative text-lg font-medium transition-colors ${
+                isActive('/contact') 
+                  ? 'text-primary after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-primary after:rounded-full' 
+                  : 'hover:text-primary'
+              }`}
+            >
               اتصل بنا
             </Link>
           </nav>

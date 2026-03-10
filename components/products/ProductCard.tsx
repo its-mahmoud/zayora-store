@@ -1,0 +1,87 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+interface ProductCardProps {
+  id: number;
+  category: string;
+  title: string;
+  description: string;
+  price: number;
+  image: string;
+  alt: string;
+  isBestSeller?: boolean;
+}
+
+export default function ProductCard({
+  category,
+  title,
+  description,
+  price,
+  image,
+  alt,
+  isBestSeller = false,
+}: ProductCardProps) {
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  return (
+    <div className="bg-white dark:bg-background-dark border border-olive-dark/5 dark:border-white/5 rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          className="object-cover group-hover:scale-110 transition-transform duration-500"
+        />
+        
+        <div className="absolute top-3 left-3 z-20">
+          <button
+            onClick={() => setIsFavorite(!isFavorite)}
+            className={`size-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm hover:bg-rose-50 transition-colors ${
+              isFavorite ? 'text-rose-500' : 'text-slate-400'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[20px]">
+              {isFavorite ? 'favorite' : 'favorite'}
+            </span>
+          </button>
+        </div>
+
+        {isBestSeller && (
+          <div className="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">
+            الأكثر مبيعاً
+          </div>
+        )}
+
+        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+          <button className="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform">
+            سريع
+          </button>
+        </div>
+      </div>
+
+      <div className="p-4 flex flex-col flex-1">
+        <p className="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">
+          {category}
+        </p>
+        <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">
+          {title}
+        </h3>
+        <p className="text-xs text-olive-dark/60 dark:text-slate-400 mb-4 line-clamp-2">
+          {description}
+        </p>
+        
+        <div className="mt-auto flex items-center justify-between pt-4 border-t border-olive-dark/5 dark:border-white/5">
+          <span className="text-xl font-bold text-olive-dark dark:text-white">
+            {price} <small className="text-sm font-normal">ريال</small>
+          </span>
+          <button className="flex items-center gap-2 bg-olive-dark dark:bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">
+            <span className="material-symbols-outlined text-[18px]">shopping_cart</span>
+            أضف للسلة
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

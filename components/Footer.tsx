@@ -98,7 +98,7 @@ export default function Footer() {
             <ul className="space-y-4 text-olive-700 dark:text-olive-300">
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">location_on</span>
-                <span>الرياض، المملكة العربية السعودية</span>
+                <span>نابلس, فلسطين</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">mail</span>
@@ -106,7 +106,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">call</span>
-                <span>+966 500 000 000</span>
+                <span>970-568645454+</span>
               </li>
             </ul>
           </div>
@@ -114,7 +114,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-olive-200 dark:border-olive-900 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-olive-500">
-          <p>© 2024 زايورا. جميع الحقوق محفوظة.</p>
+          <p>© 2026 زايورا. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>
