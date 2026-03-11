@@ -6,7 +6,7 @@ export default function HeroSection() {
     <section className="relative h-[85vh] flex items-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQxOblbx25oTapEuTnpHNwtnsmJs_be_jHokNPck5RUDEaK4Pnu7Ri18po40f-tiM9CHwfabAkqW0SMwTKLDPjlhg4ZTYT-SHDero1RwxgPwqxwD__EjBghlaNLocPo8pKlPpRgThJYnE6rSPcH5CElj040F1gw-PKK7P-99lIKQDoSGdOmsrxgrjcmKq3lFnN38-wyHjXg-V-UsdcPTHkDsgNxyDgjvDzudGXBysZgfHMJ4Dc6iSqzZxTqCblCoCh_phRIx8S7ak"
+          src="/heroimage.jpeg"
           alt="Luxury skincare bottles on natural stone background"
           fill
           className="object-cover"
