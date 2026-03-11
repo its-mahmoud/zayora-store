@@ -1,20 +1,26 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function HeroSection() {
   return (
     <section className="relative h-[85vh] flex items-center overflow-hidden">
+      
+      {/* Background Video */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src="/heroimage.jpeg"
-          alt="Luxury skincare bottles on natural stone background"
-          fill
-          className="object-cover"
-          priority
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+
+        {/* Overlay Gradient */}
         <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent"></div>
       </div>
 
+      {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-right">
         <div className="max-w-2xl mr-auto lg:mr-0">
           <span className="inline-block px-4 py-1 rounded-full bg-primary/20 text-primary font-bold text-sm mb-6 border border-primary/30">
@@ -38,6 +44,7 @@ export default function HeroSection() {
             >
               تسوق الآن
             </Link>
+
             <Link
               href="/about"
               className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white border border-white/30 px-10 py-4 rounded-full font-bold text-xl transition-all"
