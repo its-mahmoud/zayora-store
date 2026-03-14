@@ -1,25 +1,40 @@
+"use client";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 export default function HeroSection() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }, []);
+
   return (
     <section className="relative h-[85vh] flex items-center overflow-hidden">
       
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-full object-cover"
+          webkit-playsinline="true"
+          preload="auto"
+          poster="/hero-poster.jpg"
+          className="w-full h-full object-cover pointer-events-none"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
 
-        {/* Overlay Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent"></div>
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent pointer-events-none"></div>
       </div>
-
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-right">
         <div className="max-w-2xl mr-auto lg:mr-0">
